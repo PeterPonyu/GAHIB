@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gahib"
-version = "2.0.1"
+version = "2.0.2"
 description = "Graph Attention Hyperbolic Information Bottleneck VAE for single-cell omics analysis"
 readme = "README.md"
 license = {text = "MIT"}
@@ -31,13 +31,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-graph = ["torch-geometric"]
+# PyTorch Geometric 2.8.1 still needs torch.jit.script, which PyTorch 2.16 removed.
+graph = ["torch-geometric", "torch<2.16", "scanpy[leiden]"]
 scanpy = ["scanpy"]
 scvi = ["scvi-tools"]
 viz = ["matplotlib", "seaborn"]
 all = [
     "torch-geometric",
-    "scanpy",
+    "torch<2.16",
+    "scanpy[leiden]",
     "scvi-tools",
     "matplotlib",
     "seaborn",
