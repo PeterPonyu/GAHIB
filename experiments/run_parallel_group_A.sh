@@ -1,7 +1,7 @@
 #!/bin/bash
 # Group A: Latent Dim Ablation + Computational Cost (sequential within group)
-cd /home/zeyufu/Desktop/GAHIB
-DL_PY=/home/zeyufu/.conda/envs/dl/bin/python
+cd "$(dirname "$0")/.."
+DL_PY=${DL_PY:-python}
 
 echo "[Group A] Starting: Latent Dim + Computational Cost"
 echo "[Group A] GPU device: CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-all}"

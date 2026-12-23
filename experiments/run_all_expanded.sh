@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd /home/zeyufu/Desktop/GAHIB
+cd "$(dirname "$0")/.."
 
 echo "============================================================"
 echo "GAHIB Expanded Benchmark: 53 datasets, 11 experiments"

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Group B: Seed Robustness + Hyperparameter Sensitivity (sequential within group)
-cd /home/zeyufu/Desktop/GAHIB
-DL_PY=/home/zeyufu/.conda/envs/dl/bin/python
+cd "$(dirname "$0")/.."
+DL_PY=${DL_PY:-python}
 
 echo "[Group B] Starting: Seed Robustness + HP Sensitivity"
 echo "[Group B] GPU device: CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-all}"
