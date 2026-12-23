@@ -30,16 +30,20 @@ try:
     )
 
     _HAS_PYG = True
-except ImportError:
+    _PYG_ERROR = None
+except (ImportError, AttributeError) as err:
+    # AttributeError: PyTorch Geometric 2.8.1 needs torch.jit.script, which PyTorch 2.16 removed.
     _HAS_PYG = False
+    _PYG_ERROR = err
 
 
 def _require_pyg():
     if not _HAS_PYG:
         raise ImportError(
-            "torch_geometric is required for graph-based encoders/decoders. "
-            "Install via: pip install torch-geometric"
-        )
+            "torch_geometric is required for graph-based encoders/decoders "
+            f"and could not be imported ({_PYG_ERROR}). "
+            'Install a fitting pair of versions via: pip install "gahib[graph]"'
+        ) from _PYG_ERROR
 
 
 # ============================================================================

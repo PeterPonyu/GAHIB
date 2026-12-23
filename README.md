@@ -30,9 +30,14 @@ shaped by three losses:
 
 ```bash
 pip install gahib
+# graph encoders
+pip install "gahib[graph]"
 # graph encoders, scanpy and scVI helpers
 pip install "gahib[all]"
 ```
+
+The two extras install PyTorch 2.15 or older: PyTorch 2.16 removed `torch.jit.script`, which PyTorch
+Geometric 2.8.1 still needs. Without graph encoders, `gahib` works with PyTorch 2.16.
 
 For development, clone the repository and run `pip install -e ".[all]"`.
 

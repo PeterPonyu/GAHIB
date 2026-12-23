@@ -17,6 +17,7 @@ Uses a small synthetic dataset for fast execution.
 
 import sys
 import os
+import subprocess
 import pytest
 import numpy as np
 import torch
@@ -338,6 +339,26 @@ class TestLossTypes:
                   compute_metrics=False)
         latent = model.get_latent()
         assert np.all(np.isfinite(latent))
+
+
+# ---------------------------------------------------------------------------
+# Test: message when PyTorch Geometric cannot be imported
+# ---------------------------------------------------------------------------
+
+class TestGraphDependency:
+    def test_message_names_the_extra(self):
+        # A None entry in sys.modules makes `import torch_geometric` fail.
+        code = (
+            "import sys; sys.modules['torch_geometric'] = None\n"
+            "from gahib.core.graph_modules import _require_pyg\n"
+            "try:\n    _require_pyg()\n"
+            "except ImportError as err:\n    print(err)\n"
+        )
+        result = subprocess.run(
+            [sys.executable, "-c", code], capture_output=True, text=True, cwd=PROJECT_ROOT
+        )
+        assert result.returncode == 0, result.stderr[-2000:]
+        assert 'pip install "gahib[graph]"' in result.stdout
 
 
 # ---------------------------------------------------------------------------
