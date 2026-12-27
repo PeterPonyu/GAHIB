@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools >= 64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gahib"
+version = "2.0.2"
+description = "Graph Attention Hyperbolic Information Bottleneck VAE for single-cell omics analysis"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Zeyu Fu"},
+]
+keywords = ["single-cell", "VAE", "hyperbolic", "graph-neural-network", "scRNA-seq"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "torch>=1.12",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "anndata",
+    "tqdm",
+    "pandas",
+]
+
+[project.optional-dependencies]
+# PyTorch Geometric 2.8.1 still needs torch.jit.script, which PyTorch 2.16 removed.
+graph = ["torch-geometric", "torch<2.16", "scanpy[leiden]"]
+scanpy = ["scanpy"]
+scvi = ["scvi-tools"]
+viz = ["matplotlib", "seaborn"]
+all = [
+    "torch-geometric",
+    "torch<2.16",
+    "scanpy[leiden]",
+    "scvi-tools",
+    "matplotlib",
+    "seaborn",
+]
+dev = [
+    "pytest",
+    "scanpy",
+    "matplotlib",
+    "seaborn",
+]
+
+[project.urls]
+Homepage = "https://github.com/PeterPonyu/GAHIB"
+Repository = "https://github.com/PeterPonyu/GAHIB"
+Documentation = "https://peterponyu.github.io/gahib-site/"
+Paper = "https://doi.org/10.3389/fgene.2026.1863100"
+Issues = "https://github.com/PeterPonyu/GAHIB/issues"
+
+[tool.setuptools.packages.find]
+include = ["gahib*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
